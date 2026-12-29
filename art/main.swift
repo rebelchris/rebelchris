@@ -161,6 +161,53 @@ struct Kaap: View {
     }
 }
 
+// MARK: Charlize
+
+struct Charlize: View {
+    let t: Double
+    private let wall = rgb(0x1238A8), ink = rgb(0x0C1C4A), due = rgb(0xFFC928)
+    private let jobs = [("Fern", "thirsty"), ("Bins", "tonight"), ("Gran", "call her")]
+    var body: some View {
+        let up = pop(t, 2.2, 0.6), look = t < 3 ? 0.0 : t < 4.4 ? -1 + min(2, floor((t - 3) / 0.45)) : 0
+        ZStack {
+            wall
+            ForEach(0..<3, id: \.self) { i in
+                let start = 0.2 + Double(i) * 0.3, age = t - start, done = t > 3.25 + Double(i) * 0.45
+                // Hangs from its screw and swings to rest.
+                sign(jobs[i].0, jobs[i].1, done: done)
+                    .scaleEffect(pop(t, start, 0.35))
+                    .rotationEffect(.degrees(age > 0 ? exp(-age * 2.2) * sin(age * 9) * 14 : 0), anchor: .top)
+                    .offset(x: Double(i - 1) * 190, y: -72)
+            }
+            // Charlize
+            ZStack {
+                plate(width: 236, height: 150)
+                ForEach([-1.0, 1], id: \.self) { side in
+                    Capsule().fill(ink).frame(width: 20, height: t.truncatingRemainder(dividingBy: 2.6) < 0.12 ? 4 : 26)
+                        .offset(x: side * 34 + look * 12, y: t > 3 && t < 4.6 ? -36 : -30)
+                }
+                Circle().trim(from: 0.08, to: 0.42).stroke(ink, style: StrokeStyle(lineWidth: 6, lineCap: .round)).frame(width: 44).offset(x: look * 8, y: t > 4.6 ? -22 : -26)
+                    .scaleEffect(x: t > 4.6 ? 1.25 : 1)
+                Text(t > 4.6 ? "All done." : "Charlize").font(rounded(26)).foregroundStyle(ink).offset(y: 34)
+            }
+            .offset(y: 290 - 190 * up)
+        }
+    }
+    private func plate(width: Double, height: Double) -> some View {
+        RoundedRectangle(cornerRadius: 18).fill(.white).frame(width: width, height: height)
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ink, lineWidth: 3).padding(7))
+    }
+    private func sign(_ name: String, _ note: String, done: Bool) -> some View {
+        ZStack {
+            plate(width: 172, height: 124)
+            Circle().fill(ink).frame(width: 7).offset(y: -44)
+            Text(name).font(rounded(29)).foregroundStyle(ink).offset(y: -15)
+            Text(done ? "done" : note).font(rounded(19, .bold)).foregroundStyle(done ? .white : ink)
+                .padding(.horizontal, 10).frame(height: 30).background(done ? wall : due, in: RoundedRectangle(cornerRadius: 6)).offset(y: 25)
+        }
+    }
+}
+
 // MARK: Output
 
 @MainActor func save<V: View>(_ name: String, _ scene: (Double) -> V) {
@@ -177,4 +224,5 @@ MainActor.assumeIsolated {
     save("tiny-words") { TinyWords(t: $0) }
     save("susscore") { Suss(t: $0) }
     save("kaapworks") { Kaap(t: $0) }
+    save("charlize") { Charlize(t: $0) }
 }

@@ -31,6 +31,15 @@ Paste a sketchy link, find out how sus it is. <a href="https://github.com/rebelc
 My freelance side. I join your product team as an extra senior engineer, full weeks or a few days a month.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/rebelchris/charlize"><img src="assets/charlize.gif" width="100%" alt="Three house signs for the fern, the bins and Gran go from due to done while a smiling sign called Charlize looks on"></a>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/rebelchris/charlize">Charlize</a></h3>
+A home page for your household that you host yourself, with an assistant that can use everything on it. Pick your widgets, or write your own as a plugin. Open source.
+</td>
+</tr>
 </table>
 
 ## Open source
